@@ -60,7 +60,7 @@ way to automatically fix all conflicts at once! You should include the
 
 Here's how F2 fixes each type of conflict:
 
-### 1. Target already exists on the filesystem
+#### 1. Target already exists on the filesystem
 
 ```bash
 f2 -f 'a' -r 'b'
