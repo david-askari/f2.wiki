@@ -21,11 +21,13 @@ Here's a few basic examples:
 F2 also supports capture variables. This allows you to extract a portion of the
 file name for use in the replacement string:
 
-| Regex                      | Replacement  | Explanation                                                                                   |
-| -------------------------- | ------------ | --------------------------------------------------------------------------------------------- |
-| `(.*).png`                 | `img_$1.png` | `$1` will be replaced with whatever was matched by `.*`. E.g: `fun.png` becomes `img_fun.png` |
-| `(.*).png`                 | `$1_img.png` | `$1` will be replaced with whatever was matched by `.*`. E.g: `fun.png` becomes `fun_img.png` |
-| `(\d\d\d\d)-(\d\d)-(\d\d)` | `$3-$2-$1`   | Swap the numbers in the file name. E.g: `2020-08-07` becomes `07-08-2020`                     |
+| Regex                      | Replacement    | Explanation                                                                                     |
+| -------------------------- | -------------- | ----------------------------------------------------------------------------------------------- |
+| `(.*).png`                 | `img_$1.png`   | `$1` will be replaced with whatever was matched by `.*`. E.g: `fun.png` becomes `img_fun.png`   |
+| `(.*).png`                 | `${1}_img.png` | `${1}` will be replaced with whatever was matched by `.*`. E.g: `fun.png` becomes `fun_img.png` |
+| `(\d\d\d\d)-(\d\d)-(\d\d)` | `$3-$2-$1`     | Swap the numbers in the file name. E.g: `2020-08-07` becomes `07-08-2020`                       |
+
+**Note if you append a capture variable with letters, digits, or underscores:** Due to how [Go interprets capture variables](https://pkg.go.dev/regexp#Regexp.Expand), you need to use the full syntax `${1}_` instead of `$1_`.
 
 ## Resources for learning regular expressions
 

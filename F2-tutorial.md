@@ -435,6 +435,8 @@ f2 -f '.*-(.*)_(.*)' -r '$1. $2' -e
 └──────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
+**Note if you append a capture variable with letters, digits, or underscores:** Due to how [Go interprets capture variables](https://pkg.go.dev/regexp#Regexp.Expand), you need to use the full syntax `${1}_` instead of `$1_`.
+
 ## Organizing files into new or existing directories
 
 If a path separator (`/` in all OSes and `\` in Windows only) is present in the
